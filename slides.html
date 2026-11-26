@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ether · 3-minute presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-1:#f6f4ff; --bg-2:#eef5ff; --bg-3:#fdf3f7;
+  --ink:#2b2942; --ink-soft:#57536f; --ink-mute:#8a86a3;
+  --glass:rgba(255,255,255,.58);
+  --glass-strong:rgba(255,255,255,.8);
+  --glass-line:rgba(255,255,255,.85);
+  --glass-edge:rgba(120,110,170,.13);
+  --shadow-soft:0 1px 2px rgba(60,50,110,.04),0 12px 32px -12px rgba(60,50,110,.18);
+  --shadow-lift:0 2px 4px rgba(60,50,110,.06),0 22px 48px -18px rgba(60,50,110,.26);
+  --intense:#7c5cff; --hard:#ff5d73; --attention:#f7b731; --light:#34c9a0;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; overflow:hidden;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 800px at 12% -10%,var(--bg-3),transparent 60%),
+    radial-gradient(1000px 700px at 88% 0%,var(--bg-2),transparent 62%),
+    linear-gradient(160deg,var(--bg-1) 0%,#fbfaff 45%,var(--bg-2) 100%);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Aurora ---------- */
+.aurora{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;filter:blur(70px) saturate(1.15);opacity:.55}
+.blob{position:absolute;display:block;border-radius:50%;mix-blend-mode:multiply;animation:drift 26s var(--ease) infinite alternate}
+.b1{width:46vmax;height:46vmax;left:4%;top:6%;background:radial-gradient(circle,#c9b8ff,transparent 70%)}
+.b2{width:40vmax;height:40vmax;right:2%;top:18%;background:radial-gradient(circle,#a9d9ff,transparent 70%);animation-delay:-6s}
+.b3{width:38vmax;height:38vmax;left:30%;bottom:-6%;background:radial-gradient(circle,#ffd3e8,transparent 70%);animation-delay:-13s}
+.b4{width:34vmax;height:34vmax;right:22%;bottom:4%;background:radial-gradient(circle,#b6f2df,transparent 70%);animation-delay:-19s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3vmax,-2vmax,0) scale(1.08)}100%{transform:translate3d(-2vmax,3vmax,0) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+/* ---------- Chrome ---------- */
+.deck{position:relative;z-index:1;height:100vh;height:100dvh}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(2rem,6vw,5rem) clamp(2rem,8vw,7rem);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s;
+  pointer-events:none;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.slide.active .anim{animation:rise .7s var(--ease) both}
+.slide.active .anim:nth-child(1){animation-delay:.05s}
+.slide.active .anim:nth-child(2){animation-delay:.14s}
+.slide.active .anim:nth-child(3){animation-delay:.23s}
+.slide.active .anim:nth-child(4){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 1.1rem}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(3rem,8vw,6rem);line-height:1}
+h2{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.1}
+p{font-size:clamp(1rem,1.55vw,1.3rem);line-height:1.6;color:var(--ink-soft);margin:1.1rem 0 0;max-width:60ch}
+strong{color:var(--ink);font-weight:600}
+
+/* ---------- Title slide ---------- */
+.title-wrap{display:flex;align-items:center;gap:clamp(1.5rem,4vw,3rem);flex-wrap:wrap}
+.mark{
+  width:clamp(80px,11vw,124px);height:clamp(80px,11vw,124px);border-radius:32%;
+  background:conic-gradient(from 210deg,#c3b2ff,#9fd4ff,#ffc7e0,#a9f0d8,#c3b2ff);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 20px 50px -16px rgba(124,92,255,.75);
+  animation:hue 18s linear infinite;flex:none;
+}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.title-text h1{margin-bottom:.5rem}
+.title-text .sub{font-size:clamp(.95rem,1.6vw,1.25rem);color:var(--ink-mute);letter-spacing:.02em;margin:0}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:1.1rem;margin-top:2.2rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{
+  background:var(--glass);border:1px solid var(--glass-line);border-radius:22px;
+  padding:1.35rem 1.45rem;box-shadow:var(--shadow-soft);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+}
+.card h3{margin:0 0 .45rem;font-size:1.02rem;font-weight:600;font-family:"Inter",sans-serif}
+.card p{margin:0;font-size:.92rem;line-height:1.55}
+
+/* Pain points */
+.pain{display:flex;gap:.85rem;align-items:flex-start}
+.pain .num{
+  flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#8f74ff,#6f8bff);
+  box-shadow:0 8px 18px -10px rgba(124,92,255,.9);
+}
+
+/* ---------- Quadrant visual ---------- */
+.matrix{
+  display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:2rem;
+}
+.q{
+  position:relative;border-radius:20px;padding:1.15rem 1.25rem;overflow:hidden;
+  background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--shadow-soft);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+}
+.q::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,var(--tint,transparent),transparent 62%);opacity:.55;pointer-events:none}
+.q[data-k="do"]{--tint:rgba(255,93,115,.18)}
+.q[data-k="schedule"]{--tint:rgba(124,92,255,.18)}
+.q[data-k="delegate"]{--tint:rgba(247,183,49,.2)}
+.q[data-k="drop"]{--tint:rgba(52,201,160,.18)}
+.q .qn{position:relative;font-family:"Fraunces",Georgia,serif;font-size:1.25rem}
+.q .qs{position:relative;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-mute);margin-top:.3rem}
+.q .qj{position:relative;font-size:.86rem;color:var(--ink-soft);margin-top:.6rem}
+
+/* ---------- Effort swatches ---------- */
+.effort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2.2rem}
+.effort{
+  --c:var(--light);position:relative;border-radius:20px;padding:1.3rem 1.4rem 1.35rem 1.5rem;
+  background:var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--shadow-soft);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:hidden;
+}
+.effort::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:4px;border-radius:999px;background:var(--c);box-shadow:0 0 16px -2px var(--c)}
+.effort .dot{width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 20%,transparent);display:inline-block;margin-bottom:.8rem}
+.effort h3{margin:0 0 .3rem;font-size:1.05rem;font-family:"Inter",sans-serif;font-weight:600;color:var(--ink)}
+.effort p{margin:0;font-size:.87rem;color:var(--ink-soft)}
+
+/* ---------- Mock app ---------- */
+.mock{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.9rem}
+.mq{background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:.8rem .85rem;box-shadow:var(--shadow-soft)}
+.mq .mh{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:600;color:var(--ink-soft);margin-bottom:.6rem;letter-spacing:.03em}
+.mq .mh span:last-child{background:rgba(255,255,255,.8);border:1px solid var(--glass-edge);border-radius:999px;padding:.05rem .45rem;font-variant-numeric:tabular-nums}
+.mrow{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);border-radius:10px;padding:.45rem .6rem;margin-bottom:.4rem;position:relative}
+.mrow::before{content:"";position:absolute;left:0;top:16%;bottom:16%;width:3px;border-radius:999px;background:var(--c)}
+.mrow .box{flex:none;width:13px;height:13px;border-radius:5px;border:1.5px solid rgba(120,110,170,.4)}
+.mrow .txt{font-size:.74rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow.done .box{background:var(--c);border-color:var(--c)}
+.mrow.done .txt{opacity:.45;text-decoration:line-through}
+
+/* ---------- Closing ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:2.2rem}
+.stat{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;padding:1.3rem 1.4rem;box-shadow:var(--shadow-soft);text-align:center}
+.stat .big{font-family:"Fraunces",Georgia,serif;font-size:2.4rem;line-height:1;color:var(--ink)}
+.stat .lbl{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute);margin-top:.5rem}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:fixed;z-index:20;left:50%;bottom:1.4rem;transform:translateX(-50%);
+  display:flex;align-items:center;gap:1rem;
+  padding:.5rem .6rem .5rem 1rem;border-radius:999px;
+  background:var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--shadow-lift);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  font-size:.8rem;color:var(--ink-soft);
+}
+.hud button{
+  font:inherit;font-size:.85rem;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--glass-edge);background:rgba(255,255,255,.7);color:var(--ink-soft);
+  cursor:pointer;display:grid;place-items:center;transition:all .2s var(--ease);line-height:1;
+}
+.hud button:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}
+.hud .counter{font-variant-numeric:tabular-nums;letter-spacing:.08em;min-width:3.4rem;text-align:center}
+.hud .clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);min-width:3.2rem;text-align:center}
+.hud .clock.low{color:var(--hard)}
+.hud .sep{width:1px;height:18px;background:var(--glass-edge)}
+
+.bar{position:fixed;z-index:21;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8f74ff,#9fd4ff,#ffc7e0,#a9f0d8);transition:width .5s var(--ease)}
+
+/* ---------- Notes ---------- */
+.notes{
+  position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:44vh;overflow:auto;
+  padding:1.5rem clamp(2rem,8vw,7rem) 5.5rem;
+  background:rgba(255,255,255,.92);border-top:1px solid var(--glass-edge);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:0 -20px 50px -30px rgba(60,50,110,.5);
+  transform:translateY(102%);transition:transform .4s var(--ease);
+}
+.notes.open{transform:none}
+.notes h4{margin:0 0 .6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);font-weight:500}
+.notes ul{margin:0;padding-left:1.2rem}
+.notes li{font-size:.95rem;line-height:1.65;color:var(--ink-soft);margin-bottom:.45rem}
+.notes li strong{color:var(--ink)}
+.notes .time{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,#8f74ff,#6f8bff);border-radius:999px;padding:.12rem .55rem;margin-bottom:.7rem}
+
+/* ---------- Print ---------- */
+@media print{
+  body{overflow:visible;background:#fff}
+  .aurora,.hud,.bar,.notes{display:none!important}
+  .deck{height:auto}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;height:100vh;page-break-after:always;pointer-events:auto}
+}
+
+@media (max-width:760px){
+  .slide{padding:2rem 1.4rem 6rem;justify-content:flex-start;padding-top:3rem}
+  .matrix,.mock{grid-template-columns:1fr}
+  .hud{gap:.6rem;padding-left:.7rem;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <span class="blob b3"></span><span class="blob b4"></span>
+</div>
+
+<div class="bar" id="bar"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide active" data-notes="<strong>0:00–0:15</strong><ul><li>Open with the name and the one-line promise.</li><li>Don't explain the matrix yet — just plant the idea that this is about <em>deciding</em>, not listing.</li><li>Say: “This is Ether — a checklist that tells you what to do first, and what you actually have the energy for.”</li></ul>">
+    <div class="title-wrap">
+      <div class="mark anim" aria-hidden="true"></div>
+      <div class="title-text">
+        <h1 class="anim">Ether</h1>
+        <p class="sub anim">A four-quadrant checklist that sorts your day by urgency, importance &amp; effort</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-notes="<strong>0:15–0:50</strong><ul><li>The problem: a flat list is a pile, not a plan.</li><li>Walk the three pain points quickly — one sentence each.</li><li>Land the punchline: “A list tells you what exists. It doesn't tell you what to do next.”</li></ul>">
+    <p class="eyebrow anim">The problem</p>
+    <h2 class="anim">A to-do list is a pile,<br />not a plan.</h2>
+    <div class="grid g2">
+      <div class="card anim">
+        <div class="pain"><span class="num">1</span><div>
+          <h3>Everything looks equally urgent</h3>
+          <p>A flat list gives no sense of order — so you pick whatever is easiest, not whatever matters.</p>
+        </div></div>
+      </div>
+      <div class="card anim">
+        <div class="pain"><span class="num">2</span><div>
+          <h3>No sense of what it will cost you</h3>
+          <p>“Write the roadmap” and “reply to an email” sit side by side, as if they need the same energy.</p>
+        </div></div>
+      </div>
+      <div class="card anim">
+        <div class="pain"><span class="num">3</span><div>
+          <h3>So the day drifts</h3>
+          <p>Low-value tasks feel productive, the important work keeps sliding, and the list never really shrinks.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-notes="<strong>0:50–1:30</strong><ul><li>Two questions decide everything: is it urgent, is it important?</li><li>Cross them and you get four honest answers.</li><li>Emphasise <strong>Schedule</strong> — that's where the work that actually moves your life lives, and it's the one everyone neglects.</li><li>Drag a card between boxes to re-sort — that's the interaction to demo.</li></ul>">
+    <p class="eyebrow anim">The structure</p>
+    <h2 class="anim">Two questions. Four answers.</h2>
+    <p class="anim">Is it <strong>urgent</strong>? Is it <strong>important</strong>? Crossing those two axes turns a shapeless list into a decision.</p>
+    <div class="matrix">
+      <div class="q anim" data-k="do"><div class="qn">Do first</div><div class="qs">Urgent · Important</div><div class="qj">Handle it now</div></div>
+      <div class="q anim" data-k="schedule"><div class="qn">Schedule</div><div class="qs">Not urgent · Important</div><div class="qj">Protect time for it</div></div>
+      <div class="q anim" data-k="delegate"><div class="qn">Delegate</div><div class="qs">Urgent · Not important</div><div class="qj">Hand off or shortcut</div></div>
+      <div class="q anim" data-k="drop"><div class="qn">Let go</div><div class="qs">Not urgent · Not important</div><div class="qj">Drop it, guilt-free</div></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-notes="<strong>1:30–2:10</strong><ul><li>This is the part other apps don't do: effort, not just priority.</li><li>Colour = energy cost. Purple needs a clear hour; green fits in a lift ride.</li><li>Say the practical bit: “When I have ten minutes, I filter for green.”</li><li>Colour is never the only cue — every level is labelled in words too.</li></ul>">
+    <p class="eyebrow anim">The colour code</p>
+    <h2 class="anim">Priority tells you what.<br />Effort tells you when.</h2>
+    <div class="effort-grid">
+      <div class="effort anim" style="--c:var(--intense)"><span class="dot"></span><h3>Intense</h3><p>Deep, uninterrupted focus. Protect a clear block of time.</p></div>
+      <div class="effort anim" style="--c:var(--hard)"><span class="dot"></span><h3>Hard work</h3><p>Sustained effort. Doable, but it will take it out of you.</p></div>
+      <div class="effort anim" style="--c:var(--attention)"><span class="dot"></span><h3>Attention</h3><p>Needs care, not stamina. Small, but don't rush it.</p></div>
+      <div class="effort anim" style="--c:var(--light)"><span class="dot"></span><h3>Light</h3><p>Little attention needed — fragmented time is fine.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-notes="<strong>2:10–2:45</strong><ul><li>Live demo, 35 seconds. Keep it tight: add one task, drag one card, tick one off.</li><li>Point out that heavier tasks float to the top of each quadrant automatically.</li><li>If the demo misbehaves, fall back to this mock and keep talking — don't debug on stage.</li></ul>">
+    <p class="eyebrow anim">In practice</p>
+    <h2 class="anim">A day, at a glance.</h2>
+    <div class="mock">
+      <div class="mq anim">
+        <div class="mh"><span>Do first</span><span>3</span></div>
+        <div class="mrow" style="--c:var(--intense)"><span class="box"></span><span class="txt">Ship the checkout hotfix</span></div>
+        <div class="mrow" style="--c:var(--attention)"><span class="box"></span><span class="txt">Sign the revised contract</span></div>
+        <div class="mrow done" style="--c:var(--hard)"><span class="box"></span><span class="txt">Board-call numbers</span></div>
+      </div>
+      <div class="mq anim">
+        <div class="mh"><span>Schedule</span><span>3</span></div>
+        <div class="mrow" style="--c:var(--intense)"><span class="box"></span><span class="txt">Draft the Q3 roadmap</span></div>
+        <div class="mrow" style="--c:var(--hard)"><span class="box"></span><span class="txt">Rewrite the onboarding docs</span></div>
+        <div class="mrow done" style="--c:var(--light)"><span class="box"></span><span class="txt">Book the offsite venue</span></div>
+      </div>
+      <div class="mq anim">
+        <div class="mh"><span>Delegate</span><span>3</span></div>
+        <div class="mrow" style="--c:var(--attention)"><span class="box"></span><span class="txt">Approve expense reports</span></div>
+        <div class="mrow" style="--c:var(--light)"><span class="box"></span><span class="txt">Forward the vendor form</span></div>
+        <div class="mrow" style="--c:var(--light)"><span class="box"></span><span class="txt">Chase the missing invoice</span></div>
+      </div>
+      <div class="mq anim">
+        <div class="mh"><span>Let go</span><span>3</span></div>
+        <div class="mrow" style="--c:var(--attention)"><span class="box"></span><span class="txt">Reorganise shared folders</span></div>
+        <div class="mrow" style="--c:var(--light)"><span class="box"></span><span class="txt">Catch up on the thread</span></div>
+        <div class="mrow" style="--c:var(--light)"><span class="box"></span><span class="txt">Try the new analytics tool</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-notes="<strong>2:45–3:00</strong><ul><li>Close on the promise, not the tech.</li><li>One line: “Ether doesn't just list your day — it tells you where to start.”</li><li>Then the practical note: runs in any browser, no install, no account, data stays on the device.</li></ul>">
+    <p class="eyebrow anim">Why it works</p>
+    <h2 class="anim">Decide once. Then just work.</h2>
+    <div class="stats">
+      <div class="stat anim"><div class="big">2</div><div class="lbl">questions to sort any task</div></div>
+      <div class="stat anim"><div class="big">4</div><div class="lbl">quadrants, always visible</div></div>
+      <div class="stat anim"><div class="big">4</div><div class="lbl">effort levels, colour-coded</div></div>
+      <div class="stat anim"><div class="big">0</div><div class="lbl">installs, accounts or servers</div></div>
+    </div>
+    <p class="anim" style="margin-top:1.8rem">It runs in any browser, keeps your data on your device, and stays out of the way.</p>
+  </section>
+
+</div>
+
+<div class="hud">
+  <button id="prev" title="Previous (←)" aria-label="Previous slide">‹</button>
+  <span class="counter" id="counter">1 / 6</span>
+  <button id="next" title="Next (→)" aria-label="Next slide">›</button>
+  <span class="sep"></span>
+  <span class="clock" id="clock" title="Press T to start the 3-minute timer">3:00</span>
+  <button id="timerBtn" title="Start / pause timer (T)" aria-label="Start or pause timer">▶</button>
+  <span class="sep"></span>
+  <button id="notesBtn" title="Speaker notes (N)" aria-label="Toggle speaker notes">N</button>
+  <button id="fullBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen">⛶</button>
+</div>
+
+<aside class="notes" id="notes" aria-live="polite">
+  <h4>Speaker notes</h4>
+  <div id="notesBody"></div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var notesEl = document.getElementById("notes");
+  var notesBody = document.getElementById("notesBody");
+  var counter = document.getElementById("counter");
+  var bar = document.getElementById("bar");
+  var clock = document.getElementById("clock");
+  var timerBtn = document.getElementById("timerBtn");
+  var index = 0;
+
+  /* ---------- Navigation ---------- */
+  function show(i){
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(s, n){ s.classList.toggle("active", n === index); });
+    counter.textContent = (index + 1) + " / " + slides.length;
+    bar.style.width = ((index + 1) / slides.length * 100) + "%";
+    notesBody.innerHTML = slides[index].getAttribute("data-notes") || "";
+    if (index === 0) startTimer();
+  }
+  function next(){ show(index + 1); }
+  function prev(){ show(index - 1); }
+
+  document.getElementById("next").addEventListener("click", next);
+  document.getElementById("prev").addEventListener("click", prev);
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown" || e.key === "Enter"){ e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace"){ e.preventDefault(); prev(); }
+    else if (e.key === "Home"){ show(0); }
+    else if (e.key === "End"){ show(slides.length - 1); }
+    else if (e.key === "n" || e.key === "N"){ toggleNotes(); }
+    else if (e.key === "t" || e.key === "T"){ toggleTimer(); }
+    else if (e.key === "f" || e.key === "F"){ toggleFull(); }
+    else if (e.key === "Escape"){ notesEl.classList.remove("open"); }
+  });
+
+  /* Click anywhere on the slide to advance (but not on the HUD). */
+  document.getElementById("deck").addEventListener("click", function(e){
+    if (e.target.closest("a, button")) return;
+    next();
+  });
+
+  /* ---------- Notes ---------- */
+  function toggleNotes(){ notesEl.classList.toggle("open"); }
+  document.getElementById("notesBtn").addEventListener("click", toggleNotes);
+
+  /* ---------- Fullscreen ---------- */
+  function toggleFull(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+  document.getElementById("fullBtn").addEventListener("click", toggleFull);
+
+  /* ---------- 3-minute timer ---------- */
+  var TOTAL = 180, remaining = TOTAL, running = false, tick = null;
+
+  function paint(){
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    clock.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    clock.classList.toggle("low", remaining <= 30);
+  }
+  function startTimer(){
+    if (running) return;
+    running = true;
+    timerBtn.textContent = "❚❚";
+    tick = setInterval(function(){
+      remaining -= 1;
+      if (remaining <= 0){ remaining = 0; paint(); stopTimer(); return; }
+      paint();
+    }, 1000);
+  }
+  function stopTimer(){
+    running = false;
+    timerBtn.textContent = "▶";
+    clearInterval(tick);
+    tick = null;
+  }
+  function toggleTimer(){ running ? stopTimer() : startTimer(); }
+  function resetTimer(){ stopTimer(); remaining = TOTAL; paint(); }
+
+  timerBtn.addEventListener("click", toggleTimer);
+  clock.addEventListener("click", resetTimer);
+  clock.addEventListener("dblclick", resetTimer);
+
+  /* ---------- Init ---------- */
+  paint();
+  show(0);
+})();
+</script>
+</body>
+</html>

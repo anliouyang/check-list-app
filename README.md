@@ -59,6 +59,28 @@ back at any time, or **Reset day** to start empty.
 | `index.html` | Structure and content |
 | `styles.css` | The ethereal glass-and-light visual system |
 | `app.js` | State, rendering, drag & drop, persistence |
+| `slides.html` | A 6-slide, 3-minute presentation of the app |
+
+## Presenting it
+
+Open `slides.html` (or http://127.0.0.1:8080/slides.html) and present from the browser.
+
+| Key | Action |
+|---|---|
+| `→` `Space` `Enter` / click | Next slide |
+| `←` `Backspace` | Previous slide |
+| `Home` / `End` | First / last slide |
+| `N` | Toggle speaker notes |
+| `T` | Start / pause the 3-minute countdown |
+| `F` | Fullscreen |
+| `Esc` | Close notes |
+
+The deck is timed to ~3 minutes across six slides: **title (0:15) → the problem (0:35)
+→ the four quadrants (0:40) → the effort colour code (0:40) → in practice (0:35) →
+close (0:15)**. Speaker notes with timings sit under each slide.
+
+To export a PDF, open the deck and print (`⌘P`) — the print stylesheet lays one slide
+per landscape page.
 
 ## Design notes
 
