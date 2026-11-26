@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ether · Four-Quadrant Checklist</title>
+<meta name="description" content="A calm, four-quadrant checklist that sorts your day by urgency, importance and effort." />
+<meta name="theme-color" content="#f4f2ff" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Ambient aurora background -->
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Ether</h1>
+        <p id="today">—</p>
+      </div>
+    </div>
+
+    <div class="progress" title="Tasks completed today">
+      <svg viewBox="0 0 44 44" class="ring" aria-hidden="true">
+        <circle class="ring-track" cx="22" cy="22" r="18" />
+        <circle class="ring-value" cx="22" cy="22" r="18" id="ring" />
+      </svg>
+      <div class="progress-text">
+        <strong id="progressPct">0%</strong>
+        <span id="progressLabel">nothing yet</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Composer -->
+  <section class="composer glass" aria-label="Add a task">
+    <div class="composer-row">
+      <input
+        id="taskInput"
+        class="task-input"
+        type="text"
+        placeholder="What needs to happen?"
+        autocomplete="off"
+        maxlength="180"
+        aria-label="Task description"
+      />
+      <button id="addBtn" class="btn-primary" type="button">Add</button>
+    </div>
+
+    <div class="composer-controls">
+      <div class="control-group" role="group" aria-label="Urgency">
+        <span class="control-label">Urgency</span>
+        <div class="toggle" data-group="urgent">
+          <button type="button" data-value="true">Urgent</button>
+          <button type="button" data-value="false" class="on">Not urgent</button>
+        </div>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Importance">
+        <span class="control-label">Importance</span>
+        <div class="toggle" data-group="important">
+          <button type="button" data-value="true">Important</button>
+          <button type="button" data-value="false" class="on">Not important</button>
+        </div>
+      </div>
+
+      <div class="control-group grow" role="group" aria-label="Effort level">
+        <span class="control-label">Effort</span>
+        <div class="effort-picker" id="effortPicker"></div>
+      </div>
+    </div>
+
+    <p class="hint" id="dropHint">Tip: drag any card between quadrants to re-sort it.</p>
+  </section>
+
+  <!-- Matrix -->
+  <main class="matrix" id="matrix" aria-label="Priority matrix"></main>
+
+  <!-- Legend / utilities -->
+  <footer class="footer glass">
+    <div class="legend" id="legend"></div>
+    <div class="footer-actions">
+      <button class="btn-ghost" id="clearDone" type="button">Clear completed</button>
+      <button class="btn-ghost danger" id="resetAll" type="button">Reset day</button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Floating toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
