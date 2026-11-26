@@ -42,10 +42,15 @@ tasks float to the top.
 - **Re-sort** — drag any card into another quadrant to change its urgency/importance.
 - **Complete** — click the round checkbox. Completed tasks sink to the bottom.
 - **Filter by energy** — the colour tags tell you which tasks suit a 10-minute gap.
+- **Load sample** — fill the matrix with a demo set of 14 tasks.
 - **Clear completed** / **Reset day** — tidy up from the footer.
 
 Everything is saved to `localStorage`, so your list survives a refresh. **Reset day**
 clears it when you want a clean slate.
+
+The first time you open the app (or after a reset) the sample tasks are loaded
+automatically, so the matrix is never a blank page. Use **Load sample** to bring them
+back at any time, or **Reset day** to start empty.
 
 ## Files
 

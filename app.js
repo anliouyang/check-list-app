@@ -54,6 +54,45 @@
   const quadrantFor = (urgent, important) =>
     QUADRANTS.find((q) => q.urgent === urgent && q.important === important).key;
 
+  /* ---------- Sample data ---------- */
+
+  // A believable "day in the life" spread across every quadrant and
+  // every effort level, so the matrix can be seen doing its job.
+  const SAMPLE_TASKS = [
+    // Do first — urgent & important
+    { text: "Ship the hotfix for the checkout timeout bug",        urgent: true,  important: true,  effort: "intense"   },
+    { text: "Reply to the client asking for today's status",       urgent: true,  important: true,  effort: "light"     },
+    { text: "Prepare the numbers for the 2pm board call",          urgent: true,  important: true,  effort: "hard"      },
+    { text: "Sign the revised contract before the offer lapses",   urgent: true,  important: true,  effort: "attention" },
+
+    // Schedule — important, not urgent
+    { text: "Draft the Q3 platform roadmap",                       urgent: false, important: true,  effort: "intense"   },
+    { text: "Rewrite the onboarding docs",                         urgent: false, important: true,  effort: "hard"      },
+    { text: "Book the team offsite venue",                         urgent: false, important: true,  effort: "light"     },
+    { text: "Review the security questionnaire policy",            urgent: false, important: true,  effort: "attention" },
+
+    // Delegate — urgent, not important
+    { text: "Approve this week's expense reports",                 urgent: true,  important: false, effort: "attention" },
+    { text: "Forward the vendor security form to legal",           urgent: true,  important: false, effort: "light"     },
+    { text: "Chase the missing invoice from the design agency",    urgent: true,  important: false, effort: "light"     },
+
+    // Let go — neither
+    { text: "Reorganise the shared drive folders",                 urgent: false, important: false, effort: "attention" },
+    { text: "Catch up on the release-notes thread",                urgent: false, important: false, effort: "light"     },
+    { text: "Try the new analytics tool everyone mentioned",       urgent: false, important: false, effort: "light"     },
+  ];
+
+  const sampleTasks = () =>
+    SAMPLE_TASKS.map((t, i) => ({
+      id: "sample-" + i,
+      text: t.text,
+      urgent: t.urgent,
+      important: t.important,
+      effort: t.effort,
+      done: i === 2 || i === 6, // a couple already ticked off
+      createdAt: 1000 + i,
+    }));
+
   /* ---------- State ---------- */
 
   let tasks = [];
@@ -65,11 +104,13 @@
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
+      if (raw === null) return false; // never used before
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) tasks = parsed.filter(isValidTask);
+      return true;
     } catch (err) {
       console.warn("Could not read saved tasks:", err);
+      return false;
     }
   }
 
@@ -96,6 +137,7 @@
     ring: document.getElementById("ring"),
     pct: document.getElementById("progressPct"),
     progressLabel: document.getElementById("progressLabel"),
+    loadSample: document.getElementById("loadSample"),
     clearDone: document.getElementById("clearDone"),
     resetAll: document.getElementById("resetAll"),
     toast: document.getElementById("toast"),
@@ -345,6 +387,14 @@
   });
 
   // Footer actions
+  el.loadSample.addEventListener("click", () => {
+    if (tasks.length && !confirm("Replace your current list with the sample tasks?")) return;
+    tasks = sampleTasks();
+    save();
+    render();
+    toast(`Loaded ${tasks.length} sample tasks`);
+  });
+
   el.clearDone.addEventListener("click", () => {
     const before = tasks.length;
     tasks = tasks.filter((t) => !t.done);
@@ -373,8 +423,22 @@
 
     renderEffortPicker();
     renderLegend();
-    load();
+
+    // First visit (or a wiped store): start from the sample list so the
+    // matrix isn't a blank page. Anything you've saved is left untouched.
+    const hadSaved = load();
+    let seeded = false;
+    if (!hadSaved) {
+      tasks = sampleTasks();
+      seeded = true;
+      save();
+    }
+
     render();
+
+    if (seeded) {
+      setTimeout(() => toast("Loaded sample tasks — reset the day to clear them"), 700);
+    }
 
     // Gentle nudge about drag & drop, then fade it away.
     setTimeout(() => el.dropHint.classList.add("show"), 1400);
